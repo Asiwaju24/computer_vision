@@ -1,40 +1,149 @@
-# OpenCV Project README
+# Computer Vision Projects — OpenCV & Python
 
-This repository contains various Python scripts related to computer vision, face recognition, security systems, and AI assistants using OpenCV and other libraries.
+A collection of computer vision projects built with Python and OpenCV, covering real-time face detection, face recognition, motion-based security systems, and an AI voice assistant. All projects run locally using a webcam or image input.
 
-## Files Overview
+---
 
-### Face Detection and Recognition
-- **alert.py**: Real-time face detection using webcam. Captures video, detects faces with Haar cascades, draws rectangles around detected faces, and prints "Face detected!" to console. Displays live video feed.
-- **Face Recognition.py**: Similar to alert.py, performs real-time face detection from webcam, draws blue rectangles around faces, and shows the video feed.
-- **face_detect.py**: Loads a trained face recognition model and tests it on a specific image (Ryan Reynolds). Detects faces and predicts the person's label with confidence score.
-- **face_train.py**: Trains a face recognition model using images from the `images/` folder. Processes images for each person (Messi, Elon, Bezoz, Ryan, Canu), extracts face features, and saves the trained model to `face_trained.yml`.
-- **haarcascade_frontalface_default.xml**: Haar cascade classifier XML file for frontal face detection, used by various scripts.
+## Projects
 
-### Security Systems
-- **newsecurity.py**: Motion detection security camera. Captures webcam feed, detects motion by comparing frames, and plays a siren sound (`siren.wav`) when significant movement is detected.
-- **security.py**: Similar motion detection script, but uses Windows beep sound instead of an audio file when motion is detected.
+### 1. Real-Time Face Detection (`alert.py`, `Face Recognition.py`, `import cv2.py`)
 
-### AI and Chatbot
-- **model_train.py**: Prepares data for training an intent classification model. Loads intents from `intent.json`, processes patterns and tags into training sentences and labels for machine learning.
-- **intent.json**: JSON file containing chatbot intents, including patterns (user inputs) and responses for tags like greeting, goodbye, thanks, etc.
-- **New Ai.py**: AI assistant script (possibly for Android). Uses Vosk for speech recognition, handles voice commands like playing songs on YouTube or fetching Wikipedia info.
+Real-time face detection from a live webcam feed using OpenCV's Haar cascade classifier.
 
-### Miscellaneous
-- **import cv2.py**: Basic face detection script similar to alert.py, imports OpenCV and starts webcam face detection.
-- **images/**: Folder containing subfolders with images of people (Bezoz, Canu, Elon, Messi, Ryan) used for training the face recognition model.
+- Captures live video stream
+- Detects faces frame-by-frame using `haarcascade_frontalface_default.xml`
+- Draws bounding rectangles around detected faces
+- Prints detection alerts to console
 
-## Dependencies
-- OpenCV (cv2)
-- NumPy
-- scikit-learn (for model_train.py)
-- Vosk (for New Ai.py)
-- pyttsx3 (for New Ai.py)
-- simpleaudio (for newsecurity.py)
-- winsound (built-in for security.py)
-- jnius (for Android integration in New Ai.py)
-- pywhatkit (for YouTube playback)
-- wikipedia (for info retrieval)
+---
 
-## Usage
-Run individual scripts with Python (e.g., `python face_train.py` to train the model, then `python face_detect.py` to test recognition).
+### 2. Face Recognition System (`face_train.py`, `face_detect.py`)
+
+A trained face recognition model that identifies individuals from images or live input.
+
+**Training (`face_train.py`):**
+- Loads images from the `images/` folder (organised by person)
+- Extracts facial features using OpenCV
+- Trains a recognition model and saves it to `face_trained.yml`
+
+**Recognition (`face_detect.py`):**
+- Loads the trained model
+- Detects and identifies a face in a test image
+- Returns the predicted label and confidence score
+
+**Subjects trained on:** Messi, Elon, Bezos, Ryan Reynolds, Canu
+
+---
+
+### 3. Motion Detection Security Camera (`newsecurity.py`, `security.py`)
+
+A motion-sensitive security system that triggers an alert when movement is detected.
+
+- Compares consecutive webcam frames to detect movement
+- Triggers a siren audio file (`siren.wav`) or system beep on motion detection
+- Runs continuously until manually stopped
+
+---
+
+### 4. AI Voice Assistant (`New Ai.py`)
+
+A voice-activated assistant using Vosk for offline speech recognition.
+
+- Listens for voice commands via microphone
+- Handles commands such as playing YouTube videos and fetching Wikipedia summaries
+- Uses pyttsx3 for text-to-speech responses
+
+---
+
+### 5. Intent Classifier (`model_train.py`, `intent.json`)
+
+Prepares training data for an NLP intent classification model.
+
+- Loads intent patterns from `intent.json`
+- Processes and labels patterns for machine learning training
+
+---
+
+## Tech Stack
+
+| Area | Libraries |
+|---|---|
+| Computer Vision | OpenCV (cv2) |
+| Face Recognition | OpenCV LBPH Recognizer |
+| Speech Recognition | Vosk |
+| Text-to-Speech | pyttsx3 |
+| Audio | simpleaudio, winsound |
+| Web Automation | pywhatkit |
+| Information Retrieval | wikipedia |
+| Data Processing | NumPy, scikit-learn |
+
+---
+
+## Getting Started
+
+### Install dependencies
+
+```bash
+pip install opencv-python numpy scikit-learn vosk pyttsx3 simpleaudio pywhatkit wikipedia
+```
+
+### Train the face recognition model
+
+```bash
+python face_train.py
+```
+
+### Run face detection
+
+```bash
+python face_detect.py
+```
+
+### Run the security camera
+
+```bash
+python newsecurity.py
+```
+
+### Run the voice assistant
+
+```bash
+python "New Ai.py"
+```
+
+---
+
+## Project Structure
+
+```
+computer_vision/
+├── images/                             # Training images organised by person
+│   ├── Messi/
+│   ├── Elon/
+│   ├── Bezoz/
+│   ├── Ryan/
+│   └── Canu/
+├── Face Recognition.py                 # Real-time face detection (webcam)
+├── New Ai.py                           # Voice assistant
+├── alert.py                            # Face detection with console alerts
+├── face_detect.py                      # Face recognition inference
+├── face_train.py                       # Face recognition model training
+├── haarcascade_frontalface_default.xml # Haar cascade classifier
+├── import cv2.py                       # Basic face detection script
+├── intent.json                         # Intent patterns for NLP training
+├── model_train.py                      # Intent classifier data preparation
+├── newsecurity.py                      # Motion detection with audio alert
+└── security.py                         # Motion detection with system beep
+```
+
+---
+
+## Note on YOLOv8 Object Detection
+
+A separate real-time object detection project using YOLOv8 and the COCO dataset was developed in Google Colab. It covers custom model training, multi-object recognition across diverse categories, and live webcam inference. The Colab notebook will be linked here once published.
+
+---
+
+## Author
+
+**Olaniyan Taslim** — [github.com/Asiwaju24](https://github.com/Asiwaju24)
